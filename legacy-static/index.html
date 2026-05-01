@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiandaren</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="entry-screen" id="gate-screen">
+      <div class="entry-card">
+        <div class="brand solo">
+          <div class="brand-mark">T</div>
+          <div>
+            <h1>Tiandaren</h1>
+            <p>个人内容展示网站编辑器</p>
+          </div>
+        </div>
+        <form id="gate-form" class="entry-form">
+          <label>
+            谁是世界上最帅的人？
+            <input id="password-answer" type="password" autocomplete="off" />
+          </label>
+          <p class="form-message" id="gate-message"></p>
+          <button class="primary" type="submit">进入</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="entry-screen hidden" id="setup-screen">
+      <div class="entry-card">
+        <div>
+          <h1>创建你的专属网站</h1>
+          <p>每个人都从 Tiandaren 进入编辑器，填写自己的信息后进入对应的个人网站。</p>
+        </div>
+        <form id="setup-form" class="entry-form">
+          <label>
+            名字拼音缩写
+            <input id="name-initials" type="text" placeholder="例如 zs" autocomplete="off" />
+          </label>
+          <div class="date-fields">
+            <label>
+              月份
+              <input id="birth-month" type="number" min="1" max="12" placeholder="02" />
+            </label>
+            <label>
+              日期
+              <input id="birth-day" type="number" min="1" max="31" placeholder="11" />
+            </label>
+          </div>
+          <p class="form-message" id="setup-message"></p>
+          <button class="primary" type="submit">进入我的网站后台</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="app-shell hidden" id="editor-screen">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">T</div>
+          <div>
+            <h1>Tiandaren</h1>
+            <p>网站编辑工具</p>
+          </div>
+        </div>
+
+        <div class="site-card">
+          <span>专属网站</span>
+          <strong id="site-domain">未生成</strong>
+          <a id="public-link" href="./public.html" target="_blank" rel="noreferrer">查看发布页</a>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>页面结构</h2>
+            <button class="icon-button" id="add-section" title="添加区块">+</button>
+          </div>
+          <div class="layer-list" id="layer-list"></div>
+        </div>
+
+        <div class="panel">
+          <h2>组件</h2>
+          <div class="component-grid">
+            <button data-add="heading">标题</button>
+            <button data-add="text">文本</button>
+            <button data-add="button">按钮</button>
+            <button data-add="image">图片</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="device-switcher" aria-label="画布尺寸">
+            <button class="active" data-device="desktop">桌面</button>
+            <button data-device="tablet">平板</button>
+            <button data-device="mobile">手机</button>
+          </div>
+          <div class="publish-status" id="publish-status">还未保存</div>
+          <div class="actions">
+            <button id="preview-button">预览</button>
+            <button id="save-button">保存发布</button>
+            <button class="primary" id="export-button">导出 HTML</button>
+          </div>
+        </header>
+
+        <section class="canvas-stage">
+          <div class="canvas desktop" id="canvas"></div>
+        </section>
+      </main>
+
+      <aside class="inspector">
+        <div class="panel inspector-panel">
+          <h2>属性</h2>
+          <div id="empty-state" class="empty-state">选择一个元素开始编辑</div>
+          <form id="inspector-form" class="inspector-form hidden">
+            <label>
+              内容
+              <textarea id="field-content" rows="5"></textarea>
+            </label>
+            <label>
+              字号
+              <input id="field-font-size" type="range" min="12" max="72" />
+              <span id="font-size-value"></span>
+            </label>
+            <label>
+              文字颜色
+              <input id="field-color" type="color" />
+            </label>
+            <label>
+              背景颜色
+              <input id="field-background" type="color" />
+            </label>
+            <label>
+              圆角
+              <input id="field-radius" type="range" min="0" max="40" />
+              <span id="radius-value"></span>
+            </label>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <dialog id="preview-dialog">
+      <div class="dialog-header">
+        <strong>页面预览</strong>
+        <button id="close-preview" title="关闭">×</button>
+      </div>
+      <iframe id="preview-frame" title="页面预览"></iframe>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
